@@ -1,0 +1,19 @@
+import pandas as pd
+
+# Load the original recommendation CSV that has userId
+original = pd.read_csv("user_2_recommendations.csv")  # Has userId, movie_id, predicted_rating, title
+
+# Load the enriched CSV that has poster + genres
+enriched = pd.read_csv("user_2_recommendations_enriched.csv")  # Has movie_id, title, poster, genres
+
+# Merge them to bring userId into enriched data
+final_df = pd.merge(
+    original[['userId','movie_id','title','predicted_rating']],
+    enriched[['movie_id','title','poster','genres']],
+    on=['movie_id','title'],
+    how='left'
+)
+
+# Save final CSV
+final_df.to_csv("user_2_recommendations_enriched_final.csv", index=False)
+print("✅ Final enriched CSV created with userId!")
